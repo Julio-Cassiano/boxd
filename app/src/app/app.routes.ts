@@ -27,6 +27,11 @@ export const routes: Routes = [
       import('./features/register/register.component').then((m) => m.RegisterComponent),
   },
   {
+    path: 'search/actor/:id',
+    loadComponent: () =>
+      import('./features/person-details/person-details.component').then((m) => m.PersonDetailsComponent),
+  },
+  {
     path: 'search/:content_type/:id',
     loadComponent: () =>
       import('./features/details/details.component').then((m) => m.DetailsComponent),

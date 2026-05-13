@@ -25,6 +25,7 @@ export interface Movie {
   release_date: string;
   vote_average: number;
   vote_count: number;
+  popularity: number;
   genre_ids?: number[];
   genres?: Genre[];
   runtime?: number;
@@ -42,6 +43,7 @@ export interface TvShow {
   first_air_date: string;
   vote_average: number;
   vote_count: number;
+  popularity: number;
   genre_ids?: number[];
   genres?: Genre[];
   episode_run_time?: number[];
@@ -52,9 +54,33 @@ export interface TvShow {
 export interface Person {
   id: number;
   name: string;
+  original_name?: string;
   profile_path: string | null;
   known_for_department: string;
   media_type?: string;
+  adult?: boolean;
+  gender?: number;
+  popularity?: number;
+  known_for?: MediaResult[];
+}
+
+export interface PersonCredits {
+  cast: MediaResult[];
+  crew: MediaResult[];
+}
+
+export interface PersonDetails {
+  id: number;
+  name: string;
+  biography: string;
+  birthday: string | null;
+  deathday: string | null;
+  gender: number;
+  known_for_department: string;
+  place_of_birth: string | null;
+  popularity: number;
+  profile_path: string | null;
+  combined_credits?: PersonCredits;
 }
 
 export type MediaResult = Movie | TvShow | Person;
@@ -65,6 +91,8 @@ export interface TmdbListResponse<T> {
   total_pages: number;
   total_results: number;
 }
+
+export interface PersonListResponse extends TmdbListResponse<Person> {}
 
 export interface Video {
   id: string;
